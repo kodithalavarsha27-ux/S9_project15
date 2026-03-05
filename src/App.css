@@ -1,0 +1,207 @@
+/* ===================================
+   Aesthetic Glassmorphism Login UI
+   =================================== */
+
+/* Theme Variables */
+:root {
+  --primary-dark: #111111;
+  --accent-green: #22c55e;
+  --accent-purple: #6366f1;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --soft-shadow: 0 30px 60px rgba(0,0,0,0.12);
+}
+
+/* ===================================
+   Page Background (Aesthetic Gradient)
+   =================================== */
+
+.login-page{
+  margin:0;
+  padding:0;
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef2ff,
+    #ecfdf5
+  );
+
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* Smooth gradient animation */
+
+@keyframes gradientMove{
+  0%{
+    background-position:0% 50%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+/* ===================================
+   Glass Login Card
+   =================================== */
+
+.login-card{
+
+  width:100%;
+  max-width:420px;
+
+  padding:3rem;
+
+  background:var(--glass-bg);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius:28px;
+
+  border:1px solid rgba(255,255,255,0.35);
+
+  box-shadow:var(--soft-shadow);
+
+  transition:all 0.4s ease;
+}
+
+.login-card:hover{
+
+  transform:translateY(-8px) scale(1.01);
+
+  box-shadow:
+  0 40px 80px rgba(0,0,0,0.18);
+}
+
+/* ===================================
+   Title
+   =================================== */
+
+.login-card h2{
+
+  font-weight:800;
+  letter-spacing:-1px;
+
+  color:var(--primary-dark);
+
+  text-align:center;
+
+  margin-bottom:2rem;
+
+  font-size:2rem;
+}
+
+/* ===================================
+   Form Labels
+   =================================== */
+
+.form-label{
+
+  font-size:0.75rem;
+
+  font-weight:700;
+
+  text-transform:uppercase;
+
+  color:#6b7280;
+
+  margin-bottom:0.4rem;
+
+  letter-spacing:0.08rem;
+}
+
+/* ===================================
+   Input Fields
+   =================================== */
+
+.form-control{
+
+  width:100%;
+
+  padding:0.9rem 1.2rem;
+
+  border-radius:14px;
+
+  border:1.8px solid #e5e7eb;
+
+  background:rgba(255,255,255,0.7);
+
+  font-size:0.95rem;
+
+  transition:all 0.25s ease;
+}
+
+.form-control:focus{
+
+  outline:none;
+
+  border-color:var(--accent-purple);
+
+  background:#ffffff;
+
+  box-shadow:
+  0 0 0 4px rgba(99,102,241,0.15);
+}
+
+/* ===================================
+   Login Button
+   =================================== */
+
+.btn-login{
+
+  width:100%;
+
+  margin-top:1.5rem;
+
+  padding:0.95rem;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    #111111,
+    #333333
+  );
+
+  color:#ffffff;
+
+  font-size:0.95rem;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:all 0.3s ease;
+}
+
+.btn-login:hover{
+
+  transform:translateY(-2px) scale(1.03);
+
+  background:linear-gradient(
+    135deg,
+    #000000,
+    #222222
+  );
+
+  box-shadow:
+  0 14px 30px rgba(0,0,0,0.25);
+}
+
+.btn-login:disabled{
+
+  opacity:0.6;
+
+  cursor:not-allowed;
+}
